@@ -5,7 +5,6 @@ on:
   schedule:
     - cron: '7 * * * *'
     - cron: '37 * * * *'
-    - cron: '47 7 7 12 *' # Temporary schedule verification
 
 permissions:
   contents: read
