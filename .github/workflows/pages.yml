@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
       - name: Open encrypted build files
         env:
-          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_KEY }}
+          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_ACTIVITY_KEY }}
         run: |
           set -euo pipefail
           mkdir -m 700 "$RUNNER_TEMP/viewer-build"
