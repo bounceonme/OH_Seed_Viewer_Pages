@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
       - name: Open encrypted build files
         env:
-          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_KEY }}
+          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_V2_KEY }}
         run: |
           set -euo pipefail
           mkdir -m 700 "$RUNNER_TEMP/viewer-build"
@@ -54,6 +54,8 @@ jobs:
         working-directory: ${{ runner.temp }}/viewer-build
         env:
           STATICRYPT_PASSWORD: ${{ secrets.STATICRYPT_PASSWORD }}
+          OH_SEED_REPORTS_URL: ${{ vars.OH_SEED_REPORTS_URL }}
+          OH_SEED_REPORTS_TOKEN: ${{ secrets.OH_SEED_REPORTS_TOKEN }}
         run: |
           if ! npm ci --no-audit --no-fund > "$RUNNER_TEMP/oh-seed-build.log" 2>&1 ||
              ! npm run build:pages >> "$RUNNER_TEMP/oh-seed-build.log" 2>&1; then
