@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
       - name: Open encrypted build files
         env:
-          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_CREATION_SYNC_KEY }}
+          OH_SEED_SOURCE_KEY: ${{ secrets.OH_SEED_SOURCE_LOGIN_VIDEO_KEY }}
         run: |
           set -euo pipefail
           mkdir -m 700 "$RUNNER_TEMP/viewer-build"
@@ -64,6 +64,10 @@ jobs:
             exit 1
           fi
           grep -E '^Drive (files synced|BVH creation dates): [0-9]+ / [0-9]+$|^Encrypted Pages site: [0-9]+ BVH and [0-9]+ NPZ; [0-9]+ index bytes\.$' "$RUNNER_TEMP/oh-seed-build.log"
+      # The login page's background video is public like the page itself, so it
+      # is kept here rather than in the encrypted build files.
+      - name: Add the login background video
+        run: cp -r video "$RUNNER_TEMP/viewer-build/site/video"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/viewer-build/site
